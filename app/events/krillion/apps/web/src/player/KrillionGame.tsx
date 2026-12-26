@@ -189,9 +189,8 @@ export default function KrillionGame() {
           : { questionId: question.id, seconds }
       );
     };
+    updateTick();
     if (state.paused) return;
-
-        updateTick();
     const timer = window.setInterval(updateTick, 100);
     return () => window.clearInterval(timer);
   }, [state.roundState, state.activeQuestion, state.serverOffsetMs, state.paused, state.remainingMs]);
